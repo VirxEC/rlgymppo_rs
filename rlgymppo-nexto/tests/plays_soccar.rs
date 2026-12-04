@@ -107,7 +107,7 @@ fn place_car(arena: &mut Arena, car: usize, pos: Vec3A, yaw: f32, boost: f32) {
         ang_vel: Vec3A::ZERO,
     };
     state.boost = boost;
-    arena.set_car_state(car, state.core());
+    arena.place_car(car, state.core());
 }
 
 fn place_ball(arena: &mut Arena, pos: Vec3A) {
@@ -177,8 +177,8 @@ fn obs_channels_stay_in_the_trained_range() {
 
     // Put a couple of pads on cooldown so the availability channel is
     // exercised in both states rather than only the all-available case.
-    arena.set_boost_pad_state(0, BoostPadState { cooldown: 10.0 });
-    arena.set_boost_pad_state(1, BoostPadState { cooldown: 3.5 });
+    arena.set_boost_pad_state(0, BoostPadState { cooldown: 10.0, ..Default::default() });
+    arena.set_boost_pad_state(1, BoostPadState { cooldown: 3.5, ..Default::default() });
 
     let state = game_state(&arena);
     let observations = NextoObsBuilder::default().build(&state, &[NextoAction::ZERO; 2]);

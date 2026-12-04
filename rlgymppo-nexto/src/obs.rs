@@ -672,8 +672,8 @@ mod tests {
         // matching `state.boost_pads` in the upstream Python builder.
         let cars = vec![car(0, Team::Blue, Vec3A::new(0.0, 0.0, 17.0), 0.0)];
         let mut state = state_with(cars, Vec3A::new(0.0, 0.0, 92.0));
-        state.boost_pads[0].1 = BoostPadState { cooldown: 10.0 };
-        state.boost_pads[1].1 = BoostPadState { cooldown: 0.0 };
+        state.boost_pads[0].1 = BoostPadState { cooldown: 10.0, ..Default::default() };
+        state.boost_pads[1].1 = BoostPadState { cooldown: 0.0, ..Default::default() };
 
         let builder = NextoObsBuilder::default();
         let obs = builder.build(&state, &[NextoAction::ZERO; 1]);
